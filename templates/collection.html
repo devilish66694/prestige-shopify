@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "partials/card.html" import product_card %}
+{% block title %}{{ collection.title }} — AUREA{% endblock %}
+{% block desc %}{{ collection.description }}{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <div class="page-head">
+    <span class="eyebrow">{{ collection.subtitle }}</span>
+    <h1>{{ collection.title }}</h1>
+    <p>{{ collection.description }}</p>
+  </div>
+
+  <div class="toolbar">
+    <span>{{ products|length }} piezas</span>
+    <select data-sort aria-label="Ordenar">
+      <option value="featured">Destacados</option>
+      <option value="price-asc">Precio: menor a mayor</option>
+      <option value="price-desc">Precio: mayor a menor</option>
+    </select>
+  </div>
+
+  <div class="product-grid" data-grid>
+    {% for p in products %}{{ product_card(p, rel) }}{% endfor %}
+  </div>
+  <div style="height:90px"></div>
+</div>
+{% endblock %}

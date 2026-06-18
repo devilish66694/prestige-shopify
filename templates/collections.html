@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Colecciones — AUREA{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <div class="page-head">
+    <span class="eyebrow">Catálogo</span>
+    <h1>Colecciones</h1>
+    <p>Cuatro familias, un mismo lenguaje. Elige por dónde empezar.</p>
+  </div>
+  <div style="height:48px"></div>
+  <div class="tiles">
+    {% for c in collections %}
+    <a class="tile reveal" href="{{ rel }}collection/{{ c.handle }}.html" style="aspect-ratio:4/5">
+      <img src="{{ rel }}{{ c.hero_image }}" alt="{{ c.title }}">
+      <div class="tile__label">
+        <span>{{ c.count }} piezas</span>
+        <h3>{{ c.title }}</h3>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  <div style="height:90px"></div>
+</div>
+{% endblock %}

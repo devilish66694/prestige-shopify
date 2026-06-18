@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% from "partials/card.html" import product_card %}
+{% block title %}AUREA — Joyería de autor hecha a mano{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero__media">
+    <img src="{{ rel }}assets/hero-home.jpg" alt="Colección AUREA">
+  </div>
+  <div class="hero__copy wrap" style="padding-right:0;max-width:none">
+    <div style="max-width:560px">
+      <span class="eyebrow">Nueva temporada</span>
+      <h1 class="hero__title" style="margin:18px 0">La luz,<br>en su forma<br>más pura.</h1>
+      <p>Piezas fabricadas a mano en oro y plata de ley, pensadas para acompañarte cada día y durar toda una vida.</p>
+      <div class="hero__cta" style="margin-top:28px">
+        <a class="btn" href="{{ rel }}collections.html">Ver colecciones</a>
+        <a class="btn btn--ghost" href="{{ rel }}collection/anillos.html">Novedades</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <div>
+        <span class="eyebrow">Explora</span>
+        <h2 style="margin-top:12px">Nuestras colecciones</h2>
+      </div>
+      <a class="link-underline" href="{{ rel }}collections.html">Ver todo</a>
+    </div>
+    <div class="tiles">
+      {% for c in collections %}
+      <a class="tile reveal" href="{{ rel }}collection/{{ c.handle }}.html">
+        <img src="{{ rel }}{{ c.hero_image }}" alt="{{ c.title }}">
+        <div class="tile__label">
+          <span>{{ c.subtitle }}</span>
+          <h3>{{ c.title }}</h3>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <div>
+        <span class="eyebrow">Selección</span>
+        <h2 style="margin-top:12px">Lo más deseado</h2>
+      </div>
+      <a class="link-underline" href="{{ rel }}collections.html">Comprar todo</a>
+    </div>
+    <div class="product-grid">
+      {% for p in featured %}{{ product_card(p, rel) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="editorial">
+  <div class="editorial__media reveal">
+    <img src="{{ rel }}assets/editorial.jpg" alt="Taller de AUREA">
+  </div>
+  <div class="editorial__body reveal">
+    <span class="eyebrow">La maison</span>
+    <h2>Cada pieza nace de un boceto y de unas manos.</h2>
+    <p>Trabajamos en pequeñas series numeradas. Fundimos, engastamos y pulimos en el mismo taller, con metales certificados y piedras seleccionadas una a una. Lo que compras hoy podrá repararse y heredarse mañana.</p>
+    <a class="link-underline" href="{{ rel }}about.html">Conoce nuestra historia</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="assurances">
+      <div class="assurance reveal"><div class="mark">✦</div><h4>Hecho a mano</h4><p>Fabricación artesanal en taller propio, pieza a pieza.</p></div>
+      <div class="assurance reveal"><div class="mark">∞</div><h4>Garantía de por vida</h4><p>Reparación y mantenimiento sin coste sobre defectos.</p></div>
+      <div class="assurance reveal"><div class="mark">◇</div><h4>Materiales nobles</h4><p>Oro de 18k y 14k, plata de ley y piedras certificadas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist">
+  <div class="wrap">
+    <form class="newsletter reveal" data-newsletter>
+      <span class="eyebrow">Boletín</span>
+      <h2 style="margin-top:14px">Primero en saberlo</h2>
+      <p>Nuevas piezas, ediciones limitadas y citas privadas. Sin ruido.</p>
+      <div class="newsletter__form">
+        <input type="email" required placeholder="Tu correo electrónico" aria-label="Correo electrónico">
+        <button class="btn btn--wine" type="submit">Suscribirme</button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

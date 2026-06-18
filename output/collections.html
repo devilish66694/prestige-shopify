@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colecciones — AUREA</title>
+  <meta name="description" content="AUREA. Joyería de autor fabricada a mano en oro y plata de ley. Piezas para llevar cada día.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+  <div class="announce">Envío gratuito a partir de 150 € · Devoluciones sin coste en 30 días</div>
+<header class="header">
+  <div class="header__inner">
+    <nav class="nav">
+      <a href="collections.html" class="is-active">Colecciones</a>
+      <a href="collection/anillos.html">Anillos</a>
+      <a href="collection/collares.html">Collares</a>
+      <a href="about.html">La maison</a>
+    </nav>
+
+    <a class="brand" href="index.html" aria-label="AUREA, ir al inicio">
+      AUREA<small>JOYERÍA DE AUTOR</small>
+    </a>
+
+    <div class="header__actions">
+      <button class="icon-btn nav-toggle" data-nav-toggle aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      </button>
+      <button class="icon-btn" data-open-cart aria-label="Abrir bolsa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <main>
+    
+<div class="wrap">
+  <div class="page-head">
+    <span class="eyebrow">Catálogo</span>
+    <h1>Colecciones</h1>
+    <p>Cuatro familias, un mismo lenguaje. Elige por dónde empezar.</p>
+  </div>
+  <div style="height:48px"></div>
+  <div class="tiles">
+    
+    <a class="tile reveal" href="collection/collares.html" style="aspect-ratio:4/5">
+      <img src="assets/hero-collares.jpg" alt="Collares">
+      <div class="tile__label">
+        <span>4 piezas</span>
+        <h3>Collares</h3>
+      </div>
+    </a>
+    
+    <a class="tile reveal" href="collection/anillos.html" style="aspect-ratio:4/5">
+      <img src="assets/hero-anillos.jpg" alt="Anillos">
+      <div class="tile__label">
+        <span>4 piezas</span>
+        <h3>Anillos</h3>
+      </div>
+    </a>
+    
+    <a class="tile reveal" href="collection/pendientes.html" style="aspect-ratio:4/5">
+      <img src="assets/hero-pendientes.jpg" alt="Pendientes">
+      <div class="tile__label">
+        <span>4 piezas</span>
+        <h3>Pendientes</h3>
+      </div>
+    </a>
+    
+    <a class="tile reveal" href="collection/pulseras.html" style="aspect-ratio:4/5">
+      <img src="assets/hero-pulseras.jpg" alt="Pulseras">
+      <div class="tile__label">
+        <span>4 piezas</span>
+        <h3>Pulseras</h3>
+      </div>
+    </a>
+    
+  </div>
+  <div style="height:90px"></div>
+</div>
+
+  </main>
+
+  <footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">AUREA</div>
+        <p class="muted">Joyería de autor fabricada a mano en nuestro taller. Oro de 18k, oro de 14k y plata de ley, con garantía de por vida en cada pieza.</p>
+      </div>
+      <div>
+        <h5>Tienda</h5>
+        <ul>
+          <li><a href="collection/anillos.html">Anillos</a></li>
+          <li><a href="collection/collares.html">Collares</a></li>
+          <li><a href="collection/pendientes.html">Pendientes</a></li>
+          <li><a href="collection/pulseras.html">Pulseras</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Atención</h5>
+        <ul>
+          <li><a href="about.html">La maison</a></li>
+          <li><a href="#">Guía de tallas</a></li>
+          <li><a href="#">Envíos y devoluciones</a></li>
+          <li><a href="#">Cuidado de tus joyas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="mailto:hola@aurea.example">hola@aurea.example</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Pinterest</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 AUREA. Demo educativa.</span>
+      <span>Hecho con Python · HTML · CSS · JS</span>
+    </div>
+  </div>
+</footer>
+  <div class="drawer-backdrop" data-drawer-backdrop data-close-cart></div>
+<aside class="drawer" data-drawer aria-label="Bolsa de la compra">
+  <div class="drawer__head">
+    <h3>Tu bolsa</h3>
+    <button class="drawer__close" data-close-cart aria-label="Cerrar">×</button>
+  </div>
+  <div class="drawer__items" data-cart-items></div>
+  <div class="drawer__foot">
+    <div class="drawer__sub">
+      <span>Subtotal</span>
+      <strong data-cart-subtotal>0,00 €</strong>
+    </div>
+    <p class="drawer__note" data-cart-note>Envío e impuestos calculados al pagar.</p>
+    <a class="btn btn--wine btn--block" href="checkout.html" data-checkout-btn>Finalizar compra</a>
+  </div>
+</aside>
+
+  <script src="static/js/cart.js"></script>
+  <script src="static/js/site.js"></script>
+  
+</body>
+</html>

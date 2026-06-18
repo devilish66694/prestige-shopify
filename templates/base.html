@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AUREA — Joyería de autor{% endblock %}</title>
+  <meta name="description" content="{% block desc %}AUREA. Joyería de autor fabricada a mano en oro y plata de ley. Piezas para llevar cada día.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ rel }}static/css/style.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/drawer.html" %}
+
+  <script src="{{ rel }}static/js/cart.js"></script>
+  <script src="{{ rel }}static/js/site.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

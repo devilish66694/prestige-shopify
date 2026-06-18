@@ -1,0 +1,24 @@
+{% macro product_card(p, rel) %}
+<article class="card reveal" data-price="{{ p.price }}" data-pos="{{ p.position }}">
+  <div class="card__media">
+    {% if p.badge %}
+      <span class="badge{% if p.compare_at_price %} badge--sale{% endif %}">{{ p.badge }}</span>
+    {% endif %}
+    <a href="{{ rel }}product/{{ p.handle }}.html" aria-label="{{ p.title }}">
+      <img class="is-front" src="{{ rel }}{{ p.images[0].src }}" alt="{{ p.images[0].alt }}" loading="lazy">
+      {% if p.images|length > 1 %}
+      <img class="is-back" src="{{ rel }}{{ p.images[1].src }}" alt="{{ p.images[1].alt }}" loading="lazy">
+      {% endif %}
+    </a>
+    <div class="card__quick">
+      <button class="btn btn--block" data-add-to-cart='{{ {"handle": p.handle, "title": p.title, "price": p.price, "image": rel ~ p.images[0].src, "requiresVariant": false} | tojson }}'>Añadir a la bolsa</button>
+    </div>
+  </div>
+  <h3 class="card__title"><a href="{{ rel }}product/{{ p.handle }}.html">{{ p.title }}</a></h3>
+  <div class="card__meta">{{ p.material }}</div>
+  <div class="price">
+    {% if p.compare_at_price %}<span class="was">{{ p.price_fmt_compare }}</span>{% endif %}
+    <span class="now{% if p.compare_at_price %} now--sale{% endif %}">{{ p.price_fmt }}</span>
+  </div>
+</article>
+{% endmacro %}

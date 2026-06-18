@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}La maison — AUREA{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <div class="page-head">
+    <span class="eyebrow">Desde 2014</span>
+    <h1>La maison</h1>
+    <p>Una casa de joyería pequeña, obstinada con el detalle y enamorada de los metales que envejecen bien.</p>
+  </div>
+</div>
+
+<section class="editorial" style="margin-top:60px">
+  <div class="editorial__media reveal"><img src="{{ rel }}assets/editorial.jpg" alt="Taller"></div>
+  <div class="editorial__body reveal">
+    <span class="eyebrow">El taller</span>
+    <h2>Fundir, engastar, pulir. En el mismo sitio.</h2>
+    <p>Todo ocurre bajo un mismo techo. Eso nos permite controlar cada paso, trabajar en series cortas y firmar lo que hacemos. Sin intermediarios y sin prisa.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="assurances">
+      <div class="assurance reveal"><div class="mark">01</div><h4>Materiales con origen</h4><p>Oro reciclado certificado y piedras de proveedores trazables.</p></div>
+      <div class="assurance reveal"><div class="mark">02</div><h4>Series cortas</h4><p>Producción limitada y numerada, sin excedentes.</p></div>
+      <div class="assurance reveal"><div class="mark">03</div><h4>Para siempre</h4><p>Reparamos, repulimos y ajustamos tus piezas de por vida.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist">
+  <div class="wrap" style="text-align:center;max-width:680px;margin:0 auto">
+    <span class="eyebrow">Manifiesto</span>
+    <h2 style="font-size:clamp(28px,4vw,46px);margin:18px 0 22px">Menos piezas, mejores piezas.</h2>
+    <p class="muted">Creemos en comprar poco y bien. En la joya que se hereda en lugar de la que se tira. En el brillo discreto que dura más que cualquier tendencia.</p>
+    <div style="margin-top:30px"><a class="btn" href="{{ rel }}collections.html">Ver colecciones</a></div>
+  </div>
+</section>
+{% endblock %}

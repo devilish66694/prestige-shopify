@@ -1,0 +1,16 @@
+<div class="drawer-backdrop" data-drawer-backdrop data-close-cart></div>
+<aside class="drawer" data-drawer aria-label="Bolsa de la compra">
+  <div class="drawer__head">
+    <h3>Tu bolsa</h3>
+    <button class="drawer__close" data-close-cart aria-label="Cerrar">×</button>
+  </div>
+  <div class="drawer__items" data-cart-items></div>
+  <div class="drawer__foot">
+    <div class="drawer__sub">
+      <span>Subtotal</span>
+      <strong data-cart-subtotal>0,00 €</strong>
+    </div>
+    <p class="drawer__note" data-cart-note>Envío e impuestos calculados al pagar.</p>
+    <a class="btn btn--wine btn--block" href="{{ rel }}checkout.html" data-checkout-btn>Finalizar compra</a>
+  </div>
+</aside>

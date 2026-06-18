@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Pedido confirmado — AUREA{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <div class="confirm">
+    <div class="mark">✦</div>
+    <span class="eyebrow">Gracias por tu compra</span>
+    <h1 data-confirm-heading>Pedido confirmado</h1>
+    <p data-confirm-body>Hemos recibido tu pedido y empezamos a prepararlo.</p>
+    <p>Referencia: <span class="ref" data-confirm-ref>—</span></p>
+    <div style="margin-top:34px">
+      <a class="btn" href="{{ rel }}index.html">Volver al inicio</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    var raw = sessionStorage.getItem("aurea_last_order");
+    if (!raw) {
+      document.querySelector("[data-confirm-heading]").textContent = "No hay ningún pedido reciente";
+      document.querySelector("[data-confirm-body]").textContent = "Vuelve a la tienda para realizar una compra.";
+      return;
+    }
+    var o = JSON.parse(raw);
+    var fmt = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
+    document.querySelector("[data-confirm-ref]").textContent = o.reference;
+    document.querySelector("[data-confirm-body]").textContent =
+      "Gracias, " + o.name.split(" ")[0] + ". Hemos enviado la confirmación a " + o.email +
+      ". Total: " + fmt.format(o.total) + " · " + o.date + ".";
+  })();
+</script>
+{% endblock %}

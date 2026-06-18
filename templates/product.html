@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "partials/card.html" import product_card %}
+{% block title %}{{ p.title }} — AUREA{% endblock %}
+{% block desc %}{{ p.description }}{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <div class="pdp">
+    <div class="pdp__gallery">
+      <div class="pdp__main">
+        <img data-gallery-main src="{{ rel }}{{ p.images[0].src }}" alt="{{ p.images[0].alt }}">
+      </div>
+      <div class="pdp__thumbs">
+        {% for img in p.images %}
+        <button data-thumb {% if loop.first %}class="is-active"{% endif %} aria-label="Ver imagen {{ loop.index }}">
+          <img src="{{ rel }}{{ img.src }}" alt="{{ img.alt }}">
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="pdp__info">
+      <span class="eyebrow">{{ p.collection_title }}</span>
+      <h1>{{ p.title }}</h1>
+      <div class="pdp__price">
+        {% if p.compare_at_price %}<span class="was">{{ p.price_fmt_compare }}</span>{% endif %}
+        <span class="{% if p.compare_at_price %}now--sale{% endif %}">{{ p.price_fmt }}</span>
+      </div>
+      <p class="pdp__desc">{{ p.description }}</p>
+
+      <div class="opt">
+        <div class="opt__label">{{ p.option_name }}</div>
+        <div class="opt__values">
+          {% for v in p.variants %}
+          <button data-variant="{{ p.option_name }}: {{ v.value }}">{{ v.value }}</button>
+          {% endfor %}
+        </div>
+        <p class="opt__label" data-variant-hint data-default="" style="margin-top:10px"></p>
+      </div>
+
+      <input type="hidden" data-selected-variant value="">
+      <button class="btn btn--wine btn--block" data-add-to-cart='{{ {"handle": p.handle, "title": p.title, "price": p.price, "image": rel ~ p.images[0].src, "requiresVariant": true} | tojson }}'>Añadir a la bolsa — {{ p.price_fmt }}</button>
+
+      <div class="pdp__accordion">
+        <div class="acc is-open">
+          <button class="acc__head">Detalles <span class="sign">+</span></button>
+          <div class="acc__body"><p>{{ p.material }}. {{ p.story }}</p></div>
+        </div>
+        <div class="acc">
+          <button class="acc__head">Envíos y devoluciones <span class="sign">+</span></button>
+          <div class="acc__body"><p>Envío gratuito a partir de 150 €. Lo preparamos en 24-48 h y lo entregamos en su estuche. Devoluciones sin coste durante 30 días.</p></div>
+        </div>
+        <div class="acc">
+          <button class="acc__head">Cuidado de la pieza <span class="sign">+</span></button>
+          <div class="acc__body"><p>Guárdala individualmente, evita perfumes y cloro, y límpiala con el paño incluido. Ofrecemos repulido gratuito de por vida.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if related %}
+  <section class="section" style="padding-top:30px">
+    <div class="section__head reveal"><h2>También te puede gustar</h2></div>
+    <div class="product-grid">
+      {% for r in related %}{{ product_card(r, rel) }}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

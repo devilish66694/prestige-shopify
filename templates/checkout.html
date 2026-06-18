@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Finalizar compra — AUREA{% endblock %}
+
+{% block content %}
+<div class="wrap" data-checkout>
+  <div class="page-head" style="padding-bottom:0">
+    <span class="eyebrow">Pago seguro</span>
+    <h1>Finalizar compra</h1>
+  </div>
+
+  <div class="checkout">
+    <form data-checkout-form>
+      <div class="section-title">Contacto</div>
+      <div class="field">
+        <label for="email">Correo electrónico</label>
+        <input id="email" name="email" type="email" required placeholder="tucorreo@ejemplo.com">
+      </div>
+
+      <div class="section-title">Envío</div>
+      <div class="field--row">
+        <div class="field"><label for="name">Nombre y apellidos</label><input id="name" name="name" required></div>
+        <div class="field"><label for="phone">Teléfono</label><input id="phone" name="phone"></div>
+      </div>
+      <div class="field"><label for="address">Dirección</label><input id="address" name="address" required></div>
+      <div class="field--row">
+        <div class="field"><label for="city">Ciudad</label><input id="city" name="city" required></div>
+        <div class="field"><label for="zip">Código postal</label><input id="zip" name="zip" required></div>
+      </div>
+      <div class="field">
+        <label for="country">País</label>
+        <select id="country" name="country" required>
+          <option value="España">España</option>
+          <option value="Francia">Francia</option>
+          <option value="Portugal">Portugal</option>
+          <option value="Italia">Italia</option>
+        </select>
+      </div>
+
+      <div class="section-title">Pago</div>
+      <div class="field"><label for="card">Número de tarjeta</label><input id="card" name="card" required placeholder="4242 4242 4242 4242"></div>
+      <div class="field--row">
+        <div class="field"><label for="exp">Caducidad</label><input id="exp" name="exp" required placeholder="MM/AA"></div>
+        <div class="field"><label for="cvc">CVC</label><input id="cvc" name="cvc" required placeholder="123"></div>
+      </div>
+      <p class="muted" style="font-size:13px">Demostración: no se procesa ningún pago real ni se envían tus datos a ningún servidor.</p>
+      <button class="btn btn--wine btn--block" type="submit" style="margin-top:16px">Pagar pedido</button>
+    </form>
+
+    <aside class="checkout__summary">
+      <h3>Tu pedido</h3>
+      <div class="checkout__items" data-checkout-items></div>
+      <div class="sum-line"><span>Subtotal</span><span data-sum-subtotal>0,00 €</span></div>
+      <div class="sum-line"><span>Envío</span><span data-sum-shipping>—</span></div>
+      <div class="sum-total"><span>Total</span><span data-sum-total>0,00 €</span></div>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ rel }}static/js/checkout.js"></script>{% endblock %}
